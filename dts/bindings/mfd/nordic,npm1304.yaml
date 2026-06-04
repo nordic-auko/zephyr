@@ -6,3 +6,12 @@ description: Nordic nPM1304
 compatible: "nordic,npm1304"
 
 include: nordic,npm13xx-common.yaml
+
+properties:
+  dischg-limit-microamp:
+    type: int
+    const: 125000
+    default: 125000
+    description: |
+      Battery discharge current limit in uA.
+      The nPM1304 has a fixed discharge limit of 125 mA.

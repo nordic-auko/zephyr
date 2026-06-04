@@ -1,0 +1,13 @@
+# Copyright (c) 2023 Nordic Semiconductor ASA
+#
+# SPDX-License-Identifier: Apache-2.0
+
+config NPM13XX_ADC
+	bool "nPM13xx ADC sensor"
+	default y
+	depends on DT_HAS_NORDIC_NPM1300_ADC_ENABLED || DT_HAS_NORDIC_NPM1304_ADC_ENABLED
+	select I2C
+	select MFD
+	select REQUIRES_FULL_LIBC
+	help
+	  Enable nPM13xx ADC sensor driver.

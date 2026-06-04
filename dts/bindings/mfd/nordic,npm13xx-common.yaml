@@ -9,6 +9,24 @@ properties:
   reg:
     required: true
 
+  thermistor-ohms:
+    type: int
+    required: true
+    enum:
+      - 0
+      - 10000
+      - 47000
+      - 100000
+    description: |
+      Thermistor nominal resistance in ohms.
+      Use 0 if no NTC thermistor is connected.
+
+  thermistor-beta:
+    type: int
+    description: |
+      Beta value of the connected NTC thermistor.
+      Required when thermistor-ohms is non-zero.
+
   host-int-gpios:
     type: phandle-array
     description: Host pin for interrupt input

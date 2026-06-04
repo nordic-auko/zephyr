@@ -1,0 +1,55 @@
+# Copyright (c) 2025 Nordic Semiconductor ASA
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Nordic nPM1300 PMIC battery charger.
+
+  This node configures the charging subsystem of a Nordic nPM1300 PMIC.
+  It must be a child of a nordic,npm1300 MFD node.
+
+  Example:
+    npm1300: pmic@6b {
+      compatible = "nordic,npm1300";
+      reg = <0x6b>;
+      dischg-limit-microamp = <1000000>;
+      thermistor-ohms = <10000>;
+      thermistor-beta = <3380>;
+
+      npm1300_charger: charger {
+        compatible = "nordic,npm1300-charger";
+        term-microvolt = <4200000>;
+        current-microamp = <150000>;
+        vbus-limit-microamp = <500000>;
+        charging-enable;
+      };
+    };
+
+compatible: "nordic,npm1300-charger"
+
+include: "nordic,npm13xx-charger-common.yaml"
+
+properties:
+  term-microvolt:
+    type: int
+    required: true
+    description: |
+      Charge termination voltage in uV.
+      Available range is 3.5 V to 3.65 V and 4.0 V to 4.45 V in 50 mV steps.
+
+  current-microamp:
+    type: int
+    required: true
+    description: |
+      Charge current in uA.
+      Available range is 32 mA to 800 mA in 2 mA steps.
+
+  term-current-percent:
+    type: int
+    enum:
+      - 10
+      - 20
+    default: 10
+    description: |
+      Termination current as a percentage of current-microamp.
+      Charging completes when the charge current falls below this level.
+      If omitted the device default of 10% is used.

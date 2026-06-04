@@ -1,0 +1,20 @@
+# Copyright (c) 2026 Nordic Semiconductor
+# SPDX-License-Identifier: Apache-2.0
+
+description: nPM1300 PMIC ADC
+
+compatible: "nordic,npm1300-adc"
+
+examples:
+  - |
+    npm1300: pmic@6b {
+      reg = <0x6b>;
+      compatible = "nordic,npm1300";
+      /* ... */
+
+      sensor {
+        compatible = "nordic,npm1300-adc";
+      };
+
+      /* ... */
+    };

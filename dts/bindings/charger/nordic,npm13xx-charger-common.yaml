@@ -1,0 +1,72 @@
+# Copyright (c) 2025 Nordic Semiconductor ASA
+# SPDX-License-Identifier: Apache-2.0
+
+description: Nordic nPM13xx PMIC charger common properties
+
+include: base.yaml
+
+properties:
+  term-warm-microvolt:
+    type: int
+    description: |
+      Charge termination voltage when the NTC is in the warm region, in uV.
+      Uses the same range as term-microvolt.
+      If omitted, the term-microvolt value is used.
+
+  vbus-limit-microamp:
+    type: int
+    required: true
+    description: |
+      VBUS startup current limit in uA.
+      Available range is 100 mA to 1500 mA in 100 mA steps.
+
+  thermistor-cold-millidegrees:
+    type: int
+    description: NTC cold threshold in milli-degrees Celsius.
+
+  thermistor-cool-millidegrees:
+    type: int
+    description: NTC cool threshold in milli-degrees Celsius.
+
+  thermistor-warm-millidegrees:
+    type: int
+    description: NTC warm threshold in milli-degrees Celsius.
+
+  thermistor-hot-millidegrees:
+    type: int
+    description: NTC hot threshold in milli-degrees Celsius.
+
+  dietemp-stop-millidegrees:
+    type: int
+    description: |
+      Die temperature halt threshold in milli-degrees Celsius.
+      Charging is inhibited when the die temperature exceeds this value.
+
+  dietemp-resume-millidegrees:
+    type: int
+    description: |
+      Die temperature resume threshold in milli-degrees Celsius.
+      Charging resumes when the die temperature falls below this value.
+
+  trickle-microvolt:
+    type: int
+    enum:
+      - 2500000
+      - 2900000
+    default: 2900000
+    description: |
+      Trickle charge voltage threshold in uV.
+      Trickle charging is used below this battery voltage.
+      If omitted the device default of 2.9 V is used.
+
+  charging-enable:
+    type: boolean
+    description: Enable charging on initialization.
+
+  vbatlow-charge-enable:
+    type: boolean
+    description: Allow charging below the VBATLOW threshold.
+
+  disable-recharge:
+    type: boolean
+    description: Disable automatic recharging when the battery voltage drops.

@@ -6,3 +6,14 @@ description: Nordic nPM1300
 compatible: "nordic,npm1300"
 
 include: "nordic,npm13xx-common.yaml"
+
+properties:
+  dischg-limit-microamp:
+    type: int
+    required: true
+    enum:
+      - 200000
+      - 1000000
+    description: |
+      Battery discharge current limit in uA.
+      Available values are 200 mA and 1000 mA.
